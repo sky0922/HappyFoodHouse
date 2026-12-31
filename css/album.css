@@ -1,0 +1,78 @@
+/* 奶油色圖鑑與每週收集進度 */
+#album { position: relative; }
+#album.has-prize::after {
+    content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px;
+    background: #de5029; border: 2px solid #fff; border-radius: 50%;
+}
+dialog.album-open {
+    width: min(94vw, 510px); max-height: 88dvh; padding: 0 14px 14px;
+    background: #fff8e9; border: 3px solid #d3a75e; overscroll-behavior: contain;
+}
+.album-open .modal-header {
+    position: sticky; top: 0; background: #fff8e9; z-index: 4; height: 56px;
+}
+.album-open h2 { font-size: 23px; color: #73431c; }
+.album-bar, .album-heading {
+    display: flex; align-items: center; gap: 9px;
+}
+.album-bar {
+    position: sticky; top: 56px; z-index: 3; justify-content: space-between;
+    background: #315849; color: #fff8dc; padding: 9px 12px; border-radius: 10px;
+    font-size: clamp(14px, 4vw, 17px);
+}
+.album-note { margin: 10px 4px; font-size: 15px; }
+.album-series { background: #f0e5cf; padding: 9px; border-radius: 16px; margin-top: 12px; }
+.album-series:nth-child(even) { background: #dceadf; }
+.album-heading { margin: 0 2px 8px; font-size: 15px; font-weight: 700; }
+.album-heading h3 { font-size: 18px; margin: 0; }
+.album-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.album-slot, .album-chest {
+    display: flex; align-items: center; flex-direction: column; gap: 3px; position: relative;
+    background: #fffdf7; color: #594327; border: 1px solid #c7b99d; padding: 6px 1px;
+    border-radius: 10px; font-weight: 700; font-size: 14px; overflow-wrap: anywhere;
+}
+.album-chest { margin-left: auto; min-width: 56px; background: #fff6d5; padding: 2px 6px; }
+.album-open button:disabled { opacity: 1; cursor: default; -webkit-text-fill-color: currentColor; }
+.album-open .art { width: 38px; height: 38px; font-size: 30px; }
+.album-chest .art { width: 30px; height: 30px; font-size: 24px; }
+.album-open .available { background: #fff1a9; border-color: #bb6b00; box-shadow: inset 0 0 0 1px #efad24; }
+.album-open .available::before {
+    content: "✦"; position: absolute; right: 3px; top: 0; color: #b7570d;
+}
+.album-burst {
+    position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+    pointer-events: none; border-radius: 12px; white-space: nowrap; padding: 3px 6px;
+    color: #fff3af; background: #80511b; animation: album-fade .85s both;
+}
+@keyframes album-fade { 75% { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+    .album-open .shake .art { animation: album-wiggle .6s ease-in-out 2; }
+    .album-burst { animation-name: album-fade, album-rise; }
+    @keyframes album-wiggle {
+        25% { transform: rotate(-14deg); }
+        65% { transform: rotate(14deg) translateY(-2px); }
+    }
+    @keyframes album-rise { to { transform: translate(-50%, -22px); } }
+}
+.album-paused .art, .album-paused .album-burst { animation-play-state: paused !important; }
+@media (max-width: 360px) {
+    dialog.album-open { padding-inline: 7px; }
+    .album-series { padding: 6px; }
+    .album-grid { gap: 4px; }
+    .album-heading h3 { font-size: 16px; }
+}
+
+/* 正式 WebP 尚未掛接時，以簡單的箱蓋和箱身區分開關狀態。 */
+.album-chest .chest-placeholder { position: relative; }
+.chest-placeholder::before, .chest-placeholder::after {
+    content: ""; position: absolute; left: 2px; right: 2px;
+    border: 2px solid #703d20; box-sizing: border-box;
+    background: linear-gradient(90deg,#b84f2c 10%,#ffc75a 10% 22%,#b84f2c 22% 78%,#ffc75a 78% 90%,#b84f2c 90%);
+}
+.chest-placeholder::before { bottom: 15px; height: 10px; border-radius: 6px 6px 0 0; }
+.chest-placeholder::after {
+    bottom: 3px; height: 14px; border-radius: 0 0 4px 4px;
+    box-shadow: inset 0 3px #ffc75a;
+}
+.chest-placeholder.open::before { bottom: 18px; background: #573329; border-color: #ac7447; }
+.chest-placeholder.open::after { height: 17px; box-shadow: inset 0 4px #482518, inset 0 6px #ffc75a; }

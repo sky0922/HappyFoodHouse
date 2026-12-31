@@ -1,0 +1,78 @@
+/* 獎勵特效相對棋盤定位，不攔截點擊或拖曳。 */
+#board { position: relative; }
+.pickup {
+    --light: #ffdf60;
+    --ink: #743904;
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    grid-template: 100% / 100%;
+    animation: pickup-fade var(--duration) ease-out both;
+}
+.pickup-energy { --light: #80fcff; --ink: #064867; }
+.pickup .art { width: 88%; height: 88%; }
+.pickup b {
+    position: absolute;
+    top: 0;
+    background: var(--ink);
+    color: white;
+    font-size: clamp(14px, 3.5vw, 18px);
+    border-radius: 16px;
+    padding: 1px 6px;
+    box-shadow: 0 0 7px var(--light);
+    font-variant-numeric: tabular-nums;
+}
+@keyframes pickup-fade {
+    0%, 78% { opacity: 1; }
+    100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pickup::before, .pickup::after {
+        content: "";
+        position: absolute;
+        width: 80%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 9px 3px var(--light), inset 0 0 10px 3px var(--light);
+        animation: pickup-ring calc(var(--duration) * .66) ease-out both;
+    }
+    .pickup::before { background: radial-gradient(white, var(--light) 25%, transparent 70%); }
+    .pickup-gold::after { display: none; }
+    .pickup-energy::after { animation-delay: 115ms; }
+    .pickup .art { animation: pickup-dissolve calc(var(--duration) * .62) ease-in both; }
+    .pickup-gold .art { --turn: 180deg; }
+    .pickup-energy .art { --lift: -60%; }
+    .pickup i {
+        position: absolute;
+        width: 24%;
+        aspect-ratio: 1;
+        background: url("../assets/fx/sparkle.webp") center / contain no-repeat;
+        animation: pickup-ray calc(var(--duration) * .72) 65ms ease-out both;
+    }
+    .pickup-energy i { filter: hue-rotate(145deg); }
+    .pickup b { animation: pickup-rise calc(var(--duration) * .78) 95ms ease-out both; }
+    @keyframes pickup-ring {
+        from { transform: scale(.35); }
+        to { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes pickup-ray {
+        from { transform: rotate(var(--angle)) translateY(-45%) scale(.4); }
+        35% { opacity: 1; }
+        to { transform: rotate(var(--angle)) translateY(-365%) scale(.65); opacity: 0; }
+    }
+    @keyframes pickup-dissolve {
+        35% { transform: scale(1.18); filter: brightness(1.4); }
+        to { transform: translateY(var(--lift, 0%)) rotateY(var(--turn, 0deg)) scale(.12); opacity: 0; }
+    }
+    @keyframes pickup-rise {
+        from { transform: translateY(65%) scale(.7); opacity: 0; }
+        38% { opacity: 1; }
+        to { transform: translateY(-65%); }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pickup .art { visibility: hidden; }
+}

@@ -1,0 +1,226 @@
+#mode { color: #99471a; font-size: 15px; }
+#mode:not([hidden]) + small { display: none; }
+#orders {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 6px 0;
+    scrollbar-width: thin;
+}
+header, .board-panel { min-width: 0; }
+.order {
+    flex: 0 0 auto;
+    min-width: 156px;
+    display: grid;
+    gap: 4px;
+    align-content: space-between;
+    padding: 8px 11px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: left;
+    scroll-snap-align: start;
+}
+.order-title, .stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.order-title { font-size: 14px; color: #616854; }
+/* 未備齊仍需清楚閱讀需求，僅用底色標示可交付狀態。 */
+
+.order.ready { background: #bdeeb2; }
+button:disabled { cursor: default; }
+.primary:disabled { background: #687668; }
+.stock { margin: 10px 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.stock input { font: inherit; width: 6em; max-width: 40%; padding: 8px; }
+.stock button { flex-shrink: 0; }
+/* 金框標示產出道具，與占位圖及正式圖片分離，不改變格子大小。 */
+.cell.bag { background: #ffdea7; }
+.cell:is(.box, .bag) {
+    border-color: #995809;
+    box-shadow: inset 0 0 0 2px #ffbf29, inset 0 0 0 3px #fff2a8;
+}
+
+/* 選取與落點用外圈區分，保留內側金框。 */
+.cell:is(.box, .bag).selected {
+    outline: 2px solid #185782;
+    outline-offset: 0;
+}
+.cell:is(.box, .bag).drop-target {
+    outline: 2px solid #17633e;
+    outline-offset: 0;
+    z-index: 2;
+}
+#toast { width: max-content; }
+footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    padding: 6px 4px max(6px,env(safe-area-inset-bottom));
+    border-radius: 12px;
+    z-index: 3;
+}
+#shop { background: var(--accent); color: white; }
+#reset { font-size: 13px; }
+@media (max-width: 480px) {
+    footer button { padding: 6px; }
+    .resource small:not(#recovery) { display: none; }
+    .game { gap: 5px; }
+    .brand { margin-bottom: 5px; }
+}
+@media (min-width: 960px) {
+    .game {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(380px, min(55vh, 520px));
+        grid-template-rows: auto auto auto;
+        max-width: 1080px;
+        align-content: center;
+        gap: 16px 24px;
+    }
+    .board-panel { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+    header, .details, footer { grid-column: 1; }
+    footer { position: static; align-self: start; }
+    header { align-self: end; }
+    .details { align-self: center; }
+    #orders { padding: 12px 0; }
+    .cell .art { font-size: min(4.2vh, 37px); }
+}
+
+.candy-count { width: 8em; max-width: 100%; font: inherit; padding: 7px; margin: 0 8px 5px 0; }
+#toast { white-space: normal; }
+
+/* 左下角的閃電表示開箱耗能，免能量的百寶袋不顯示。 */
+.cell.box:not(.dragging)::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    display: grid;
+    place-items: center;
+    width: 1.28em;
+    height: 1.28em;
+    font-size: clamp(12px, 3.5vw, 16px);
+    line-height: 1;
+    color: #ffdf43;
+    background: #27354c url("../assets/ui/energy.webp") center / 80% no-repeat;
+    border: 1px solid #fff4ac;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* 尚未備齊餐點的卡片也能作為滑動起點。 */
+#orders { cursor: grab; user-select: none; -webkit-user-select: none; }
+#orders .submit-order, .order-need {
+    background: transparent;
+    border: 0;
+    padding: 4px 0;
+    font-weight: 700;
+    text-align: left;
+    touch-action: manipulation;
+}
+#orders .submit-order:disabled { opacity: 1; pointer-events: none; }
+.order-need { cursor: help; }
+.order.ready { position: relative; }
+.order.ready .submit-order::after { content: ""; position: absolute; inset: 0; }
+.order.ready .order-need { position: relative; z-index: 1; }
+dialog .source-box { font-weight: bold; color: var(--ink); margin: 8px 0; }
+#orders.swiping { scroll-snap-type: none; }
+#orders.swiping, #orders.swiping .order { cursor: grabbing; }
+
+/* 結算期間遮住新卡片，關閉後才揭示下一批。 */
+body:has(#modal[open] .celebration) :is(#orders, #batch, #toast) { visibility: hidden; }
+.celebration {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 22%, #fff0b4, transparent 60%);
+    padding: 8px 0;
+}
+.celebration strong { display: block; font-size: 26px; color: #804311; }
+.celebration p { margin: 10px 0; font-size: 16px; }
+.celebration button { margin-top: 6px; width: 100%; }
+.prize-star {
+    position: relative;
+    font: 96px/1.2 system-ui, sans-serif;
+    color: #ffbd24;
+    background: linear-gradient(135deg, #ff7093 28%, #ffbd29 43%, #ffe568 51%, #42c6ad 60%, #8672ed 74%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 0 #ad6227);
+}
+.prize-star::before, .prize-star::after {
+    content: '✦';
+    position: absolute;
+    left: 20%;
+    top: 18%;
+    font-size: 28px;
+    -webkit-text-fill-color: #f29b22;
+}
+.prize-star::after { left: auto; right: 20%; top: 52%; }
+@media (prefers-reduced-motion: no-preference) {
+    .prize-star { animation: star-pop 650ms ease-out; }
+    .prize-star::before, .prize-star::after { animation: star-spark 800ms ease-out; }
+    .celebration strong { animation: reward-rise 430ms 180ms ease-out backwards; }
+}
+@keyframes star-pop {
+    from { opacity: 0; transform: scale(.3) rotate(-25deg); }
+    60% { opacity: 1; transform: scale(1.15) rotate(7deg); }
+    to { transform: scale(1) rotate(0); }
+}
+@keyframes star-spark {
+    0%, 35% { opacity: 0; transform: scale(0); }
+    70% { opacity: 1; transform: scale(1.45); }
+    to { transform: scale(1); }
+}
+@keyframes reward-rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 保留原卡片尺寸，星芒只在交付成功時播放一次。 */
+.order.delivered {
+    position: relative;
+    overflow: hidden;
+    border-color: #d39432;
+    background: radial-gradient(ellipse, #fffdf0 22%, #fff0b4 75%, #ffc86a);
+}
+.delivered > :not(.delivery-receipt) { visibility: hidden; }
+.delivery-receipt {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    text-align: center;
+    font-weight: 700;
+    color: #714619;
+}
+.delivery-receipt strong { color: #255b43; font-size: 18px; }
+.delivery-receipt i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font: bold 18px/1 system-ui;
+    color: #d97d12;
+    opacity: 0;
+}
+.delivery-receipt i:nth-of-type(1) { --x: -44cqw; --y: -40cqh; }
+.delivery-receipt i:nth-of-type(2) { --x: 44cqw; --y: -38cqh; }
+.delivery-receipt i:nth-of-type(3) { --x: 42cqw; --y: 37cqh; }
+.delivery-receipt i:nth-of-type(4) { --x: -43cqw; --y: 39cqh; }
+.delivery-receipt i:nth-of-type(5) { --x: 15cqw; --y: -45cqh; }
+.delivery-receipt i:nth-of-type(6) { --x: -16cqw; --y: 44cqh; }
+@media (prefers-reduced-motion: no-preference) {
+    .delivery-receipt { container-type: size; }
+    .delivery-receipt i { animation: sugar-spark 670ms ease-out both; }
+    .delivery-receipt i:nth-of-type(even) { animation-delay: 65ms; color: #cf653f; }
+    .delivery-receipt span { animation: reward-rise 260ms 80ms backwards; }
+    @keyframes sugar-spark {
+        from { transform: translate(-50%, -50%) scale(.3); opacity: 0; }
+        35% { opacity: 1; }
+        to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(100deg); opacity: 0; }
+    }
+}

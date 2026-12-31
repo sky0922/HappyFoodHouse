@@ -1,0 +1,13 @@
+# 本機測試、預覽與維護文件
+/tests/
+/docs/
+/test.html
+/gallery.html
+/css/gallery.css
+/AGENTS.md
+/README.md
+/assets/README.md
+*.zip
+*.dat
+*.bak
+.env*

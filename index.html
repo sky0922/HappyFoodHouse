@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/webp" href="assets/ui/game-icon.webp">
+<title>快樂餐點屋</title>
+<link rel="stylesheet" href="css/game.css">
+<script defer src="js/i18n/zh-TW.js"></script>
+<script defer src="js/i18n/en.js"></script>
+<script defer src="js/i18n/language.js"></script>
+<script defer src="js/settings.js">
+</script>
+<link rel="stylesheet" href="css/album.css">
+<script defer src="js/album.js"></script>
+<script defer src="js/album-ui.js"></script>
+<script defer src="js/engine.js">
+</script>
+<link rel="stylesheet" href="css/orders.css">
+<script defer src="js/orders.js">
+</script>
+<script defer src="js/order-ui.js">
+</script>
+<link rel="stylesheet" href="css/language.css">
+<link rel="stylesheet" href="css/art.css">
+<link rel="stylesheet" href="css/pickup.css">
+<script defer src="js/sound.js"></script>
+<script defer src="js/game.js">
+</script>
+</head>
+<body>
+<main class="game">
+<header>
+<div class="brand">
+<span class="brand-icon"><img src="assets/ui/game-icon.webp" alt=""></span>
+<div>
+<h1 data-text="title">快樂餐點屋</h1>
+<b id="mode" hidden data-text="mode"></b>
+<small>Happy Food House</small>
+</div>
+<button id="language" data-label="language" type="button">English</button>
+<button id="sound" type="button" class="icon-button"></button>
+<button id="help" class="icon-button" data-label="helpLabel">?</button>
+</div>
+<div class="resources">
+<button class="resource" id="energyButton">
+<span data-text="energyLabel"></span>
+<strong id="energy">100/100</strong>
+<small id="recovery">自然恢復已滿</small>
+</button>
+<div class="resource">
+<span data-text="goldLabel"></span>
+<strong id="gold">0</strong>
+<small data-text="goldHint"></small>
+</div>
+<div class="resource">
+<span data-text="starsLabel"></span>
+<strong id="stars">0</strong>
+<small data-text="starsHint"></small>
+</div>
+</div>
+<section class="quest-preview">
+<div>
+<b id="batch">
+</b>
+<span id="unlockText">
+</span>
+</div>
+<div class="progress">
+<i id="progressBar">
+</i>
+</div>
+<small id="spentText">
+</small>
+</section>
+<section id="orders" data-label="ordersLabel">
+</section>
+</header>
+<section class="board-panel">
+<div class="board-toolbar">
+<div>
+<b data-text="board"></b><small id="capacity">
+</small>
+</div>
+<div class="multipliers" data-label="cost">
+<span data-text="cost"></span>
+<button data-cost="1" class="active">×1</button>
+<button data-cost="2">×2</button>
+<button data-cost="4">×4</button>
+<button data-cost="8">×8</button>
+</div>
+</div>
+<div id="board" role="grid" data-label="grid">
+</div>
+</section>
+<section class="details" id="details">
+<div class="detail-art" id="detailArt">🍽️</div>
+<div class="detail-copy">
+<strong id="detailTitle">選取一個物品</strong>
+<p id="detailText">先選餐點箱，再點同一箱製作餐點。拖曳相同物品可合成。</p>
+</div>
+<button id="info" class="icon-button" hidden data-label="info">!</button>
+<button id="sell" data-label="sell" class="sell" hidden>
+<img src="assets/ui/recycle.webp" alt="">
+<small id="sellValue">
+</small>
+</button>
+</section>
+<footer>
+<button id="candyButton"><span data-text="canes"></span> <b id="candy">20</b>
+</button>
+<button id="album" data-text="album"></button>
+<button id="shop" data-text="shop"></button>
+<button id="storage">倉庫</button>
+<button id="reset" data-text="reset"></button>
+</footer>
+<div role="status" id="toast" aria-live="polite">
+</div>
+</main>
+<dialog id="modal">
+<div class="modal-header">
+<h2 id="modalTitle">
+</h2>
+<button id="close" class="icon-button" data-label="close">×</button>
+</div>
+<div id="modalBody">
+</div>
+</dialog>
+</body>
+</html>
