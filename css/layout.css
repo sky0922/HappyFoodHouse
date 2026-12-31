@@ -1,0 +1,100 @@
+/* 直式先分配操作列，剩下的可視範圍全部留給棋盤。 */
+.game {
+    display: grid;
+    grid-template: auto auto minmax(252px, 1fr) auto auto / minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    max-width: min(840px, 83dvh);
+    padding: max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right))
+             max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+    gap: clamp(3px, .55dvh, 8px);
+    align-content: start;
+}
+.game header, .game .details, .game footer { grid-column: auto; align-self: stretch; }
+.game .board-panel { display: contents; }
+.game .brand { gap: 5px; margin-bottom: 3px; }
+.game .brand .brand-icon { display: grid; width: 37px; height: 37px; }
+.game .brand h1, html[lang=en] .game .brand h1 { font-size: clamp(17px,4.5vw,23px); }
+.game .brand small { display: none; }
+.brand #language { padding: 5px; min-height: 34px; }
+.brand .icon-button { margin: 0; flex: none; width: 34px; height: 34px; }
+#refresh { font: bold 24px/1 system-ui; padding: 0; }
+.resources { grid-template-columns: 1.35fr 1fr .8fr 1fr; gap: 3px; }
+.game .resources .resource {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    min-height: 32px;
+    gap: 2px;
+}
+.resources .resource span { font-size: 0; }
+.resources .resource small { display: none; }
+.resources .resource span[data-text]::before { margin: 0; width: 19px; height: 19px; }
+.game .resources .resource :is(strong,b) { font-size: clamp(14px,3.8vw,19px); color: var(--ink); }
+#orders { padding: 4px 0 0; gap: 5px; scrollbar-width: none; }
+#orders::-webkit-scrollbar { display: none; }
+#orders .order {
+    min-width: 116px;
+    max-width: none;
+    grid-template-columns: repeat(2,auto);
+    grid-template-rows: 35px 31px;
+    align-items: center;
+    gap: 1px 5px;
+    padding: 3px 7px;
+}
+.order .order-title { grid-row: 2; grid-column: 2; font-size: 0; justify-self: end; }
+.order > span:last-child { grid-row: 2; grid-column: 1; font-size: 14px; }
+#orders .submit-order { font-size: 14px; padding: 2px; white-space: nowrap; color: #17532c; }
+#orders .submit-order:disabled, .order.ready .submit-order::after { display: none; }
+#orders .order-need { gap: 3px; font-size: 15px; min-height: 35px; padding: 0; }
+.order-need:only-of-type { grid-column: 1/-1; justify-content: center; }
+.board-toolbar { margin: 0; flex-wrap: nowrap; gap: 2px; }
+#batch { background: #fffdf7; color: var(--ink); font-weight: 800; padding: 5px 8px; border-radius: 9px; }
+.multipliers { flex-wrap: nowrap; }
+.multipliers button { min-height: 33px; min-width: 35px; }
+.play-area { container-type: size; display: grid; place-items: center; min-width: 0; }
+#board {
+    width: min(100cqw, 77.7778cqh);
+    aspect-ratio: 7/9;
+    grid-template-rows: repeat(9,minmax(0,1fr));
+    gap: 2px;
+    padding: 3px;
+}
+#board .cell { aspect-ratio: auto; min-height: 0; }
+.game .details { padding: 3px 6px; gap: 5px; min-height: 66px; }
+.detail-art { flex-basis: 40px; height: 40px; }
+.detail-copy p { line-height: 1.2; margin: 0; }
+.details .sell { padding: 2px; }
+.game footer { position: static; padding: 2px; gap: 2px; justify-content: space-around; }
+.game footer button { padding: 5px; min-height: 34px; }
+@media (max-width: 500px), (orientation: landscape) and (max-width: 1050px) {
+    .multipliers > span, #language::before { display: none; }
+    .game .brand { gap: 3px; }
+    .game footer button { padding-inline: 3px; font-size: 14px; }
+    .game .brand h1, html[lang=en] .game .brand h1 { font-size: 16px; }
+}
+@media (max-width: 360px), (max-height: 675px) {
+    .detail-copy p { display: none; }
+    .game .details { min-height: 54px; }
+    .game .brand .brand-icon { width: 29px; height: 29px; }
+    .brand #language { font-size: 13px; padding: 2px; }
+    .brand .icon-button { width: 30px; }
+}
+/* 橫式保留原格號，僅轉換畫面座標。 */
+@media (orientation: landscape) {
+    .game {
+        max-width: 1600px;
+        grid-template: 1fr auto auto 1fr / minmax(0, 1fr) clamp(330px,37vw,520px);
+        column-gap: 10px;
+    }
+    .game header { align-self: end; }
+    .play-area { grid-area: 1 / 1 / 5 / 2; }
+    .game footer { align-self: start; }
+    #board {
+        width: min(100cqw, 128.5714cqh);
+        aspect-ratio: 9/7;
+        grid-template: repeat(7,minmax(0,1fr)) / repeat(9,minmax(0,1fr));
+    }
+    #board .cell { order: var(--rotated); }
+}

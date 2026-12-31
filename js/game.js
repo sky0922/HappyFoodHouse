@@ -341,12 +341,13 @@ function node(tag, txt, cls) {
 function action(txt,fn){const b=node('button',txt,'primary');b.onclick=fn;return b}
 // 保留滑桿與單顆增減，大量持有時可直接輸入精確數量。
 function candyDialog() {
-    if (!s.candy) return toast(tr('noCandy'));
+    if (!s.candy) return toast($('recovery').textContent + ' · ' + tr('noCandy'));
     show(tr('useCandy'), buildCandy);
 }
 
 // 數字與滑桿同步，只有有效整數可以送出。
 function buildCandy(body) {
+    body.append(node('p', $('recovery').textContent));
     body.append(node('p', tr('stock') + fmt(s.candy) + tr('eachCandy') + C.candyEnergy + tr('energyEnd')));
     const slider = node('input', '');
     const number = node('input', '', 'candy-count');
@@ -455,6 +456,43 @@ function changeLanguage() {
     if (!remembered) toast(tr('languageError'));
 }
 
+// 以原始格號推算順時針轉向的位置，不改寫存檔。
+cells.forEach((cell, index) => {
+    const position = (index % C.cols) * C.rows + C.rows - 1 - Math.floor(index / C.cols);
+    cell.style.setProperty('--rotated', position);
+});
+matchMedia('(orientation: landscape)').addEventListener('change', () => clearDrag());
+
+// 複製當下的進度，避免共用視窗關閉後遺失原節點。
+$('batch').onclick = () => show($('batch').textContent, body => {
+    const progress = document.querySelector('.quest-preview').cloneNode(true);
+    for (const field of progress.querySelectorAll('[id]')) field.removeAttribute('id');
+    body.append(progress);
+});
+
+// 重新要求同源程式與樣式，保留本機測試模式及玩家進度。
+async function refreshGame() {
+    save();
+    if (!storageOK) return toast(tr('saveError'));
+    if (location.protocol === 'file:') return location.reload();
+    $('refresh').disabled = true;
+    try {
+        const files = document.querySelectorAll('script[src], link[rel="stylesheet"]');
+        const urls = [location.href, ...Array.from(files, file => file.src || file.href)];
+        await Promise.all(urls.map(async url => {
+            const response = await fetch(url, {cache: 'reload', mode: 'same-origin'});
+            if (!response.ok) throw new Error(String(response.status));
+            await response.arrayBuffer();
+        }));
+        save();
+        if (storageOK) location.reload();
+    } catch {
+        toast(tr('refreshFailed'));
+    } finally {
+        $('refresh').disabled = false;
+    }
+}
+$('refresh').onclick = refreshGame;
 $('language').onclick = changeLanguage;
 setCost(cost);
 for (const button of costButtons) button.onclick = chooseCost;

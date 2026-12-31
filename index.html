@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="assets/ui/game-icon.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/ui/home-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>快樂餐點屋</title>
 <link rel="stylesheet" href="css/game.css">
 <script defer src="js/i18n/zh-TW.js"></script>
@@ -27,6 +29,7 @@
 <script defer src="js/sound.js"></script>
 <script defer src="js/game.js">
 </script>
+<link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
 <main class="game">
@@ -40,6 +43,7 @@
 </div>
 <button id="language" data-label="language" type="button">English</button>
 <button id="sound" type="button" class="icon-button"></button>
+<button id="refresh" class="icon-button" data-label="refresh" type="button">↻</button>
 <button id="help" class="icon-button" data-label="helpLabel">?</button>
 </div>
 <div class="resources">
@@ -58,30 +62,15 @@
 <strong id="stars">0</strong>
 <small data-text="starsHint"></small>
 </div>
+<button id="candyButton" class="resource"><span data-text="canes"></span> <b id="candy">20</b>
+</button>
 </div>
-<section class="quest-preview">
-<div>
-<b id="batch">
-</b>
-<span id="unlockText">
-</span>
-</div>
-<div class="progress">
-<i id="progressBar">
-</i>
-</div>
-<small id="spentText">
-</small>
-</section>
 <section id="orders" data-label="ordersLabel">
 </section>
 </header>
 <section class="board-panel">
 <div class="board-toolbar">
-<div>
-<b data-text="board"></b><small id="capacity">
-</small>
-</div>
+<button id="batch" aria-haspopup="dialog"></button>
 <div class="multipliers" data-label="cost">
 <span data-text="cost"></span>
 <button data-cost="1" class="active">×1</button>
@@ -90,7 +79,9 @@
 <button data-cost="8">×8</button>
 </div>
 </div>
+<div class="play-area">
 <div id="board" role="grid" data-label="grid">
+</div>
 </div>
 </section>
 <section class="details" id="details">
@@ -107,8 +98,6 @@
 </button>
 </section>
 <footer>
-<button id="candyButton"><span data-text="canes"></span> <b id="candy">20</b>
-</button>
 <button id="album" data-text="album"></button>
 <button id="shop" data-text="shop"></button>
 <button id="storage">倉庫</button>
@@ -117,6 +106,21 @@
 <div role="status" id="toast" aria-live="polite">
 </div>
 </main>
+<div hidden>
+<section class="quest-preview">
+<div>
+<small id="capacity"></small>
+<span id="unlockText">
+</span>
+</div>
+<div class="progress">
+<i id="progressBar">
+</i>
+</div>
+<small id="spentText">
+</small>
+</section>
+</div>
 <dialog id="modal">
 <div class="modal-header">
 <h2 id="modalTitle">

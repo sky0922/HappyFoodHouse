@@ -7,28 +7,8 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
 
     // 觸控沿用瀏覽器原生滑動，滑鼠與手寫筆可按住任務橫移。
     let swipe = null;
-    let previous = null;
 
-    // 只接受同一需求的連續點擊，鍵盤啟動則直接顯示。
-    function inspect(event, food) {
-        const now = performance.now();
-        if (event.detail === 0 || (previous?.target === event.currentTarget &&
-            now - previous.time <= C.doubleTapMs)) {
-            previous = null;
-            showEvolution(food);
-            return;
-        }
-        previous = {target: event.currentTarget, time: now};
-    }
-
-    // 拖曳、觸控捲動與切離畫面都會中斷連點。
-    function resetTap() {
-        previous = null;
-    }
-    list.addEventListener('scroll', resetTap);
-    list.addEventListener('pointercancel', resetTap);
-    window.addEventListener('blur', resetTap);
-
+    // 觸控滑動交給瀏覽器，滑鼠拖曳則由列表接手點擊。
     function startSwipe(event) {
         if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
         swipe = {id: event.pointerId, x: event.clientX, left: list.scrollLeft, moved: false};
@@ -42,7 +22,6 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         const distance = event.clientX - swipe.x;
         if (!swipe.moved) {
             if (Math.abs(distance) <= C.dragThresholdPx) return;
-            resetTap();
             swipe.moved = true;
             list.setPointerCapture(event.pointerId);
             list.classList.add('swiping');
@@ -139,7 +118,6 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         const prize = Q.reward(order);
         // 結算後立即更新棋盤、資源及可交付排序。
         function submit() {
-            resetTap();
             const result = Q.deliver(state(), order);
             if (!result) return;
             const payment = '🪙 +' + result.gold + '　🍬 +' + result.candy;
@@ -170,13 +148,15 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         title.append(status);
         button.append(title);
         for (const food of order.needs) {
-            const need = action(label(food), event => inspect(event, food));
+            const need = action(label(food), () => showEvolution(food));
             need.className = 'order-need';
+            need.setAttribute('aria-label', label(food));
+            need.textContent = 'Lv.' + food.level;
             need.prepend(art(food));
             need.title = tr('inspect');
             button.append(need);
         }
-        button.append(node('span', '🪙 +' + prize.gold + '　🍬 +' + prize.candy));
+        button.append(node('span', '🪙 +' + prize.gold + (prize.candy ? '　🍬 +' + prize.candy : '')));
         return {button, order, status};
     }
 
@@ -290,7 +270,6 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
     storage.onclick = () => show(tr('warehouse'), warehouse);
     // 清除舊語言的卡片快取，不重抽本批任務。
     update.relabel = function relabel() {
-        resetTap();
         clearDeliveries();
         batch = null;
     };

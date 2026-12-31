@@ -1,5 +1,7 @@
 // 介面文字、系列與品項名稱，花括號數字對應動態參數。
 const FoodEN = {
+    "refreshFailed": "Refresh failed. Check your connection.",
+    "refresh": "Refresh game",
     "mute": "Mute sound effects",
     "unmute": "Enable sound effects",
     "testSuffix": " · Test",
@@ -48,7 +50,7 @@ const FoodEN = {
     "help": "How to Play",
     "howBox": "Select a box, then tap it again to spend energy. Each further tap makes one dish. Regular dishes have a {0}% chance of gaining 1 level and a {1}% chance of gaining 2. Rare dishes have a {2}% chance of gaining 1 level, up to level {3} from a box. Drag to move or swap items. You can also select an item and tap an empty space.",
     "howMerge": "Merge two matching items of the same level to upgrade them. A crown marks the highest level. Double-tap lightning or coins to use them.",
-    "howOrders": "Swipe through orders. Double-tap a dish to see its source and evolution. Tap Deliver on a green card to submit it. Finish the batch for a Rainbow Star and bonus dishes. Spend coins on candy canes and stars on Super Mystery Bags. Storage holds overflow rewards only.",
+    "howOrders": "Swipe through orders. Tap a dish to see its source and evolution. Tap Deliver on a green card to submit it. Finish the batch for a Rainbow Star and bonus dishes. Spend coins on candy canes and stars on Super Mystery Bags. Storage holds overflow rewards only.",
     "source": "From: ",
     "onBoard": "On board: ",
     "pieces": "",
@@ -73,7 +75,7 @@ const FoodEN = {
     "nextBatch": "View Next Batch",
     "delivered": "✓ Delivered!",
     "batchDone": "All Orders Complete!",
-    "inspect": "Double-tap to see the box and evolution",
+    "inspect": "Tap to see the box and evolution",
     "deliver": "Deliver →",
     "preparing": "Preparing",
     "orders": "Orders ",
