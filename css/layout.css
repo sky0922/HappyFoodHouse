@@ -98,3 +98,28 @@
     }
     #board .cell { order: var(--rotated); }
 }
+
+/* 鎖住外層頁面，任務與彈窗仍有自己的捲動範圍。 */
+.brand #viewLock { margin: 0; padding: 0; font-size: 17px; }
+#viewLock[aria-pressed=true] { background: #285e49; border-color: #17422f; }
+html.view-locked, .view-locked body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pan-x pan-y;
+}
+.view-locked .game { touch-action: none; }
+.view-locked #orders, .view-locked #modal {
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+}
+.view-locked #modal input { font-size: max(16px, 1em); }
+.view-locked #modal input[type=range] { touch-action: none; }
+@media (max-width: 390px), (orientation: landscape) and (max-width: 1050px) {
+    .game .brand { gap: 2px; }
+    .game .brand .icon-button { width: 30px; }
+    .game .brand #language { font-size: 13px; padding-inline: 3px; }
+    .game .brand h1, html[lang=en] .game .brand h1 { font-size: 15px; }
+}
+@media (orientation: portrait) and (max-height: 570px) {
+    .view-locked .game { grid-template-rows: auto auto minmax(0,1fr) auto auto; }
+}

@@ -2,6 +2,8 @@
 const FoodZH = {
     "refreshFailed": "重新整理失敗，請檢查網路後再試。",
     "refresh": "重新整理遊戲",
+    "viewLock": "鎖定頁面縮放與移動",
+    "lockError": "無法記住畫面鎖定設定。",
     "mute": "關閉音效",
     "unmute": "開啟音效",
     "testSuffix": " · 測試版",

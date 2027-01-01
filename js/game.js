@@ -493,6 +493,7 @@ async function refreshGame() {
     }
 }
 $('refresh').onclick = refreshGame;
+setupViewLock(toast);
 $('language').onclick = changeLanguage;
 setCost(cost);
 for (const button of costButtons) button.onclick = chooseCost;

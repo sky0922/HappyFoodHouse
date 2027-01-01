@@ -2,6 +2,8 @@
 const FoodEN = {
     "refreshFailed": "Refresh failed. Check your connection.",
     "refresh": "Refresh game",
+    "viewLock": "Lock page zoom and scrolling",
+    "lockError": "Could not save view lock preference.",
     "mute": "Mute sound effects",
     "unmute": "Enable sound effects",
     "testSuffix": " · Test",
