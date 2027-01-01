@@ -1,0 +1,76 @@
+@media (orientation: landscape) {
+    .game[data-layout] { gap: clamp(4px, .7vw, 12px); }
+    .game[data-layout] header, .game[data-layout] .board-toolbar { display: contents; }
+    .game[data-layout] footer { align-self: stretch; }
+    .game[data-layout] #orders { min-width: 0; min-height: 0; padding: 0; }
+    .game[data-layout] #batch { align-self: center; }
+    .game[data-layout] .brand { margin: 0; }
+    /* B：棋盤佔滿中間高度，兩側獨立分配空間。 */
+    .game[data-layout=B] {
+        --side: clamp(184px, 19vw, 258px);
+        grid-template:
+            'brand board batch' auto
+            'resources board tasks' minmax(0,1fr)
+            'costs board tasks' auto
+            'info board links' auto / var(--side) minmax(0,1fr) var(--side);
+    }
+    [data-layout=B] .play-area { grid-area: board; }
+    [data-layout=B] .brand { grid-area: brand; flex-wrap: wrap; justify-content: space-evenly; }
+    [data-layout=B] .brand > div { flex: 1 0 calc(100% - 45px); }
+    .game[data-layout=B] .brand h1 { font-size: 17px; }
+    [data-layout=B] #language { margin: 0; font-size: 13px; }
+    [data-layout=B] #language::before { display: none; }
+    [data-layout=B] .resources {
+        grid-area: resources;
+        grid-template: repeat(4, minmax(0, 54px)) / 1fr;
+        align-content: center;
+        gap: 6px;
+    }
+    .game[data-layout=B] .resource { gap: 8px; }
+    [data-layout=B] .multipliers { grid-area: costs; display: grid; grid-template-columns: 1fr 1fr; }
+    [data-layout=B] .multipliers span { display: block; grid-column: span 2; text-align: center; }
+    [data-layout=B] .multipliers button { min-height: 42px; }
+    .game[data-layout=B] #details { grid-area: info; flex-wrap: wrap; justify-content: center; padding: 7px; }
+    [data-layout=B] .detail-copy { flex: 1 0 65%; }
+    [data-layout=B] #batch { grid-area: batch; align-self: stretch; }
+    [data-layout=B] #orders {
+        grid-area: tasks;
+        flex-direction: column;
+        overflow: hidden auto;
+        scroll-snap-type: y proximity;
+        touch-action: pan-y;
+    }
+    [data-layout=B] #orders .order { padding-inline: 4px; }
+    [data-layout=B] #orders .order-need { justify-content: center; }
+    [data-layout=B] .order > span:last-child { white-space: nowrap; }
+    .game[data-layout=B] footer { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; }
+    [data-layout=B] footer button { padding: 5px 2px; font-size: 14px; }
+    [data-layout=B] #storage { grid-column: span 2; grid-row: 2; }
+    [data-layout=B] #reset { grid-column: span 2; }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+    .game[data-layout] { gap: 3px; }
+    .game[data-layout=B] .resources { grid-template: repeat(2, 32px) / 1fr 1fr; gap: 2px; }
+    .game[data-layout=B] .resources .resource { gap: 1px; }
+    .game[data-layout=B] .resource :is(strong,b) { font-size: 13px; }
+    [data-layout=B] .multipliers { grid-template-columns: repeat(4, 1fr); }
+    [data-layout=B] .multipliers span, [data-layout=B] .detail-art { display: none; }
+    [data-layout=B] .multipliers button { min-height: 32px; padding: 2px; }
+    .game[data-layout=B] #details { padding: 2px; gap: 2px; }
+    [data-layout=B] .detail-copy { flex: 1; }
+    [data-layout=B] .detail-copy strong { font-size: 14px; }
+    [data-layout=B] .brand > div { flex-basis: calc(100% - 40px); }
+    .game[data-layout=B] .brand h1 { font-size: 14px; }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+    .game[data-layout=B] footer { grid-template-columns: 1fr 1fr; }
+    [data-layout=B] #storage, [data-layout=B] #reset { grid-column: auto; grid-row: auto; }
+    .game[data-layout=B] footer button { font-size: 12px; padding: 2px; }
+    .game[data-layout=B] footer #storage::before { display: none; }
+}
+/* 鎖定鍵加入後讓五個功能鍵保持同一列。 */
+@media (orientation: landscape) {
+    .game[data-layout=B] .brand { gap: 2px; }
+    .game[data-layout=B] .brand .icon-button { width: 30px; }
+    .game[data-layout=B] .brand #language { padding-inline: 2px; font-size: 12px; }
+}

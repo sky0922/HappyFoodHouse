@@ -52,7 +52,7 @@ const FoodEN = {
     "help": "How to Play",
     "howBox": "Select a box, then tap it again to spend energy. Each further tap makes one dish. Regular dishes have a {0}% chance of gaining 1 level and a {1}% chance of gaining 2. Rare dishes have a {2}% chance of gaining 1 level, up to level {3} from a box. Drag to move or swap items. You can also select an item and tap an empty space.",
     "howMerge": "Merge two matching items of the same level to upgrade them. A crown marks the highest level. Double-tap lightning or coins to use them.",
-    "howOrders": "Swipe through orders. Tap a dish to see its source and evolution. Tap Deliver on a green card to submit it. Finish the batch for a Rainbow Star and bonus dishes. Spend coins on candy canes and stars on Super Mystery Bags. Storage holds overflow rewards only.",
+    "howOrders": "Swipe orders sideways in portrait or vertically in landscape. Tap a dish to see its source and evolution. Tap Deliver on a green card to submit it. Finish the batch for a Rainbow Star and bonus dishes. Spend coins on candy canes and stars on Super Mystery Bags. Storage holds overflow rewards only.",
     "source": "From: ",
     "onBoard": "On board: ",
     "pieces": "",

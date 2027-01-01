@@ -5,13 +5,16 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
     const storage = document.getElementById('storage');
     let batch, cards, lastStored, wasFull;
 
-    // 觸控沿用瀏覽器原生滑動，滑鼠與手寫筆可按住任務橫移。
+    // 觸控沿用瀏覽器原生滑動，滑鼠與手寫筆可沿列表方向拖動任務。
     let swipe = null;
 
     // 觸控滑動交給瀏覽器，滑鼠拖曳則由列表接手點擊。
     function startSwipe(event) {
         if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
-        swipe = {id: event.pointerId, x: event.clientX, left: list.scrollLeft, moved: false};
+        const vertical = getComputedStyle(list).flexDirection === 'column';
+        const axis = vertical ? 'clientY' : 'clientX';
+        const scroll = vertical ? 'scrollTop' : 'scrollLeft';
+        swipe = {id: event.pointerId, axis, scroll, start: event[axis], offset: list[scroll], moved: false};
         // 由原點捕捉短按，保留按鈕點擊行為。
         event.target.setPointerCapture(event.pointerId);
     }
@@ -19,14 +22,14 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
     // 跨過門檻才改由列表捕捉，讓拖曳結束的點擊不會落在交付按鈕上。
     function moveSwipe(event) {
         if (!swipe || swipe.id !== event.pointerId) return;
-        const distance = event.clientX - swipe.x;
+        const distance = event[swipe.axis] - swipe.start;
         if (!swipe.moved) {
             if (Math.abs(distance) <= C.dragThresholdPx) return;
             swipe.moved = true;
             list.setPointerCapture(event.pointerId);
             list.classList.add('swiping');
         }
-        list.scrollLeft = swipe.left - distance;
+        list[swipe.scroll] = swipe.offset - distance;
     }
 
     // 放手、取消或離開視窗時恢復卡片吸附。
@@ -187,7 +190,7 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
             c.button.classList.toggle('ready', available);
             c.status.textContent = available ? tr('deliver') : tr('preparing');
         }
-        if (!deliveries.size && (fresh || ready > 0 && ready !== list.ready)) list.scrollLeft = 0;
+        if (!deliveries.size && (fresh || ready > 0 && ready !== list.ready)) list.scrollTo(0, 0);
         list.ready = ready;
         document.getElementById('batch').textContent = tr('orders') + done + '/' + batch.length;
         const stored = s.warehouse.length;
