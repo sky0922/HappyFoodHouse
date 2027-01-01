@@ -232,7 +232,17 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         const quantity = node('input', '');
         quantity.type = 'number';
         quantity.min = 1;
-        quantity.max = Math.floor(s.gold / C.candyPrice);
+        const limit = Math.floor(s.gold / C.candyPrice);
+        quantity.max = limit;
+        const slider = node('input', '', 'shop-slider');
+        slider.type = 'range';
+        slider.min = limit ? 1 : 0;
+        slider.max = limit;
+        slider.step = 1;
+        slider.disabled = limit < 2;
+        slider.setAttribute('aria-label', tr('buyCount'));
+        const controls = node('div', '', 'shop-amount');
+        controls.append(slider, node('span', tr('buyLimit', limit)));
         quantity.value = 1;
         quantity.setAttribute('aria-label', tr('buyCount'));
         // 交易成功才關閉商店並更新存檔。
@@ -244,15 +254,21 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         const buy = action(tr('buy'), purchase);
         // 輸入無效數量時停用交易。
         function price() {
-            buy.disabled = !quantity.value || !quantity.validity.valid;
+            buy.disabled = !limit || !quantity.value || !quantity.validity.valid;
+            slider.value = Math.min(limit, Math.max(1, Math.floor(quantity.valueAsNumber || 1)));
             setLabel(buy, buy.disabled ? tr('invalidPrice') : tr('buyPrice') + quantity.valueAsNumber * C.candyPrice);
         }
+        // 手動輸入保留原值供修正，滑桿僅指向可購買範圍。
         quantity.oninput = price;
+        slider.oninput = () => {
+            quantity.value = slider.value;
+            price();
+        };
         price();
         const row = node('div', '', 'stock');
         row.append(quantity, buy);
         body.append(node('p', tr('wallet') + s.gold + '　🌟 ' + s.stars),
-            node('strong', tr('candyPrice') + C.candyPrice + tr('coins')), row,
+            node('strong', tr('candyPrice') + C.candyPrice + tr('coins')), controls, row,
             node('p', tr('bagPrice') + R.price + tr('bagTerms') + R.uses + tr('usesEnd')));
         // 星星只在成功放入棋盤時扣除。
         function redeem() {

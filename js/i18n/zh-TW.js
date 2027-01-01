@@ -91,6 +91,7 @@ const FoodZH = {
     "itemUnit": " 件物品",
     "claimAll": "一鍵領取",
     "claim": "領取",
+    "buyLimit": "最多 {0} 支",
     "buyCount": "購買拐杖糖數量",
     "bought": "已購買 ",
     "candyUnit": " 顆拐杖糖",

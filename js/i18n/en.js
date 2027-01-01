@@ -91,6 +91,7 @@ const FoodEN = {
     "itemUnit": "",
     "claimAll": "Claim All",
     "claim": "Claim",
+    "buyLimit": "Max {0}",
     "buyCount": "Candy canes to buy",
     "bought": "Candy canes bought: ",
     "candyUnit": "",

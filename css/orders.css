@@ -224,3 +224,23 @@ body:has(#modal[open] .celebration) :is(#orders, #batch, #toast) { visibility: h
         to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(100deg); opacity: 0; }
     }
 }
+
+/* 購買數量滑桿保留手指操作高度，數字欄可精確輸入。 */
+.shop-amount {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    font-weight: 700;
+    color: var(--ink);
+}
+.shop-slider {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    height: 44px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.shop-slider:disabled { cursor: default; }
+.shop-amount + .stock { margin-top: 0; padding-top: 0; }

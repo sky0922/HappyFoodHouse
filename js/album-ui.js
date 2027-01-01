@@ -79,6 +79,7 @@ function createAlbumUI({state, modal, show, node, art, save, fmt, setLabel}) {
         }
         const amount = A.claim(s, id, lv, now);
         if (!amount) return;
+        FoodSound.play('coin');
         save();
         document.getElementById('gold').textContent = fmt(s.gold);
         observer.unobserve(button);
