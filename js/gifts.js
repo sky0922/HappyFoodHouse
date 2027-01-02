@@ -4,7 +4,10 @@ function setupGifts({show, node, fmt, modal, state, commit}) {
     const labels = {gold:'goldLabel', candy:'canes', energy:'energy'};
     const lang = () => document.documentElement.lang === 'en' ? 1 : 0;
     const active = r => (r.start == null || Date.now() >= r.start) && (r.end == null || Date.now() < r.end);
-    const used = r => (state().giftIds || []).includes(r.id);
+    // 首週活動已用舊編號上線，兩個版本共用同一筆領取資格。
+    const firstWeek = ['WeekGift001', 'WeekGift'];
+    const claimIds = r => firstWeek.includes(r.id) ? firstWeek : [r.id];
+    const used = r => claimIds(r).some(id => (state().giftIds || []).includes(id));
     const available = () => FoodRewards.filter(r => !r.token && active(r) && !used(r));
 
     function update() {
@@ -32,7 +35,7 @@ function setupGifts({show, node, fmt, modal, state, commit}) {
             if (!list.length || list.some(r => !active(r))) return message.textContent=tr('giftInvalid');
             if (list.some(used)) return message.textContent=tr('giftUsed');
             const s = state();
-            const next = {...s, giftIds:[...(s.giftIds||[]), ...list.map(r=>r.id)]};
+            const next = {...s, giftIds:[...(s.giftIds||[]), ...list.flatMap(claimIds)]};
             const total = {};
             FoodEngine.recover(next, Date.now());
             for (const k of Object.keys(labels)) {

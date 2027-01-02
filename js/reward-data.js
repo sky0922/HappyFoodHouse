@@ -63,7 +63,7 @@ const FoodRewards = [
     "icon": "candy"
   },
   {
-    "id": "WeekGift",
+    "id": "WeekGift001",
     "token": null,
     "start": 1798905600000,
     "end": 1799510400000,
