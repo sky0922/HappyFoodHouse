@@ -100,16 +100,20 @@
         return {candy, gold};
     }
 
-    // 回傳不重複的棋盤位置，缺件時不動任何物品。
-    function match(s, order) {
+    // 按需求順序配對，每格只用一次。缺件保留 -1，讓後面的需求仍能顯示勾號。
+    function matchSlots(s, order) {
         const slots = [];
         for (const need of order.needs) {
             const i = s.board.findIndex((o, j) => o?.series === need.series &&
                 o.level === need.level && !slots.includes(j));
-            if (i < 0) return null;
             slots.push(i);
         }
         return slots;
+    }
+
+    function match(s, order) {
+        const slots = matchSlots(s, order);
+        return slots.includes(-1) ? null : slots;
     }
 
     // 物品與獎勵一次結算，拒絕已完成或上一批的任務。
@@ -190,7 +194,7 @@
         return taken;
     }
 
-    const api = {generate, reward, match, deliver, buy, exchange, unpack, claim, caps};
+    const api = {generate, reward, matchSlots, match, deliver, buy, exchange, unpack, claim, caps};
     root.FoodOrders = api;
     if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

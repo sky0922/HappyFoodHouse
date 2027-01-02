@@ -98,6 +98,7 @@ const FoodZH = {
     "inspect": "點擊查看餐點箱與進化圖",
     "neededForOrder": "任務需要的物品",
     "deliver": "交付 →",
+    "onBoard": "棋盤上已有",
     "preparing": "準備中",
     "orders": "任務 ",
     "storage": "倉庫 ",

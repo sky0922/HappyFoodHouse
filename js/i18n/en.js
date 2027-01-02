@@ -98,6 +98,7 @@ const FoodEN = {
     "inspect": "Tap to see the box and evolution",
     "neededForOrder": "Needed for an order",
     "deliver": "Deliver →",
+    "onBoard": "On the board",
     "preparing": "Preparing",
     "orders": "Orders ",
     "storage": "Storage ",

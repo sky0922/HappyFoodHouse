@@ -237,6 +237,8 @@ body:has(#modal[open] .celebration) :is(#orders, #batch, #toast) { visibility: h
 .shop-amount + .stock { margin-top: 0; padding-top: 0; }
 
 /* 右下角只表示任務需要；拖曳時不在原格留下勾號。 */
+.order-need .art { position: relative; }
+.order-need.present .art::after,
 .cell.order-needed:not(.dragging)::after {
     content: "✓";
     position: absolute;
@@ -254,4 +256,11 @@ body:has(#modal[open] .celebration) :is(#orders, #batch, #toast) { visibility: h
     box-shadow: 0 1px 2px #11372380;
     font: 900 clamp(10px, 2cqh, 22px)/1 system-ui;
     pointer-events: none;
+}
+
+.order-need.present .art::after {
+    width: 14px;
+    right: -1px;
+    bottom: -1px;
+    font-size: 11px;
 }

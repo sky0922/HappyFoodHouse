@@ -153,6 +153,7 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         const title = node('span', R.labels[order.tier], 'order-title');
         title.append(status);
         button.append(title);
+        const needs = [];
         for (const food of order.needs) {
             const need = action(label(food), () => showEvolution(food));
             need.className = 'order-need';
@@ -160,10 +161,11 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
             need.textContent = 'Lv.' + food.level;
             need.prepend(art(food));
             need.title = tr('inspect');
+            needs.push(need);
             button.append(need);
         }
         button.append(node('span', '🪙 +' + prize.gold + (prize.candy ? '　🍬 +' + prize.candy : '')));
-        return {button, order, status};
+        return {button, order, status, needs};
     }
 
     // 同一批只調整狀態和順序，不反覆建立任務節點。
@@ -185,8 +187,16 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
                 continue;
             }
             // 只要未交付就標示所有需求，與整張卡片能否交付分開判斷。
-            for (const food of c.order.needs) needed.add(food.series + '-' + food.level);
-            const available = !!Q.match(s, c.order);
+            const slots = Q.matchSlots(s, c.order);
+            for (let i = 0; i < slots.length; i++) {
+                const food = c.order.needs[i], need = c.needs[i];
+                needed.add(food.series + '-' + food.level);
+                const present = slots[i] >= 0;
+                if (need.classList.contains('present') === present) continue;
+                need.classList.toggle('present', present);
+                need.setAttribute('aria-label', label(food) + (present ? ' · ' + tr('onBoard') : ''));
+            }
+            const available = !slots.includes(-1);
             if (available) ready++;
             const rank = available ? 0 : 1;
             if (rank === c.rank) continue;
