@@ -1,5 +1,6 @@
 // 介面文字、系列與品項名稱，花括號數字對應動態參數。
 const FoodZH = {
+    "pairsGame": "美味對對碰",
     "refreshFailed": "重新整理失敗，請檢查網路後再試。",
     "refresh": "重新整理遊戲",
     "viewLock": "鎖定頁面縮放與移動",

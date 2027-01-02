@@ -123,3 +123,21 @@ html.view-locked, .view-locked body {
 @media (orientation: portrait) and (max-height: 570px) {
     .view-locked .game { grid-template-rows: auto auto minmax(0,1fr) auto auto; }
 }
+
+.other-game {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: #d9f2df;
+    color: #155849;
+    font: 700 13px/1.1 system-ui, sans-serif;
+    text-decoration: none;
+    touch-action: manipulation;
+}
+.other-game::after { content: "→"; margin-left: 4px; }
+.other-game:hover, .other-game:focus-visible { background: #b8e6ca; text-decoration: underline; }
+@media (max-width: 380px) {
+    .other-game { font-size: 12px; padding-inline: 3px; }
+}

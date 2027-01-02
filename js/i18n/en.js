@@ -1,5 +1,6 @@
 // 介面文字、系列與品項名稱，花括號數字對應動態參數。
 const FoodEN = {
+    "pairsGame": "Tasty Pairs",
     "refreshFailed": "Refresh failed. Check your connection.",
     "refresh": "Refresh game",
     "viewLock": "Lock page zoom and scrolling",
