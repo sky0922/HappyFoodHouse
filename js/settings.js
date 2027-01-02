@@ -18,6 +18,8 @@ config.openUpgrade = {
 };
 // 連續未掉落金幣的成功合成次數上限，下一次保證掉落。
 config.coinMissLimit = 30;
+// 特殊餐點依合成後等級判斷，獎勵等級從 1 起算。
+config.rareMerge = {minLevel: 3, weights: [60, 30, 10]};
 // 短音效相對音量，頻繁出現的生成聲較輕。
 config.soundVolume = {spawn: 0.55, merge: 0.68, deliver: 0.78, batch: 0.8, coin: 0.7, energy: 0.62};
 config.pickup = {durationMs: 750, limit: 5};
@@ -30,6 +32,7 @@ config.orders = {
         [800,7,5], [1600,8,6], [3200,9,6], [6400,10,6], [12800,11,6]
     ],
     counts: [10,4,1],
+    priorityRare: {levels: [5, 6], maxOrders: 3},
     mix: [[100,0,0], [50,35,15], [50,25,25]],
     lead: [60,40],
     levels: [

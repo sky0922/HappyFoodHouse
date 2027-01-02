@@ -76,3 +76,20 @@ dialog.album-open {
 }
 .chest-placeholder.open::before { bottom: 18px; background: #573329; border-color: #ac7447; }
 .chest-placeholder.open::after { height: 17px; box-shadow: inset 0 4px #482518, inset 0 6px #ffc75a; }
+
+/* 可領寶箱以短促搖擺吸引注意，閒置後只留靜態金色提示。 */
+.album-chest.available {
+    background: #ffe18b;
+    box-shadow: inset 0 0 0 2px #ba6905;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .album-open .album-chest.available.shake .art {
+        transform-origin: 50% 80%;
+        animation: chest-call 3s ease-in-out 8;
+    }
+    @keyframes chest-call {
+        0%, 32%, 100% { transform: none; }
+        6%, 18% { transform: translateY(-4px) rotate(-16deg) scale(1.12); }
+        12%, 24% { transform: translateY(-4px) rotate(16deg) scale(1.12); }
+    }
+}

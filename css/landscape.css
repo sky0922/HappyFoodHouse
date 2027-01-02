@@ -10,8 +10,8 @@
         --side: clamp(184px, 19vw, 258px);
         grid-template:
             'brand board batch' auto
-            'resources board tasks' minmax(0,1fr)
             'costs board tasks' auto
+            'resources board tasks' minmax(0,1fr)
             'info board links' auto / var(--side) minmax(0,1fr) var(--side);
     }
     [data-layout=B] .play-area { grid-area: board; }

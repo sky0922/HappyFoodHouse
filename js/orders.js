@@ -55,12 +55,32 @@
         return [meal(0, primary ? medium[0] : main), meal(1, primary ? rare : medium[1])];
     }
 
-    // 只有實際上棋盤的箱子能成為新任務來源。
-    function generate(s, rng = Math.random) {
+    // 只從交付後仍留在棋盤的高階特殊餐點抽樣，每個格子至多對應一張任務。
+    function priorityOrders(s, rng) {
+        const rule = R.priorityRare;
+        const pool = s.board.filter(o => o?.kind === 'item' &&
+            C.series[o.series].rare && rule.levels.includes(o.level));
+        if (!pool.length) return [];
+        const limit = Math.min(pool.length, rule.maxOrders, R.counts[0] + R.counts[2]);
+        const count = 1 + Math.floor(rng() * limit);
+        const orders = [];
+        while (orders.length < count) {
+            const [food] = pool.splice(Math.floor(rng() * pool.length), 1);
+            orders.push({tier: 2, needs: [E.item(food.series, food.level)], done: false});
+        }
+        return orders;
+    }
+
+    // 只有整批完成才優先清盤，普通抽選仍依實際上盤的餐點箱和進度。
+    function generate(s, rng = Math.random, afterBatch = false) {
         const boxes = C.boxes.filter(b => s.board.some(o => o?.kind === 'box' && o.id === b.id));
         const limits = caps(s);
-        s.orders = [];
-        for (const [tier, count] of R.counts.entries()) {
+        s.orders = afterBatch ? priorityOrders(s, rng) : [];
+        const counts = [...R.counts];
+        // 先用原有困難名額，再以簡單任務補差額，保留中等任務。
+        counts[0] -= Math.max(0, s.orders.length - counts[2]);
+        counts[2] = Math.max(0, counts[2] - s.orders.length);
+        for (const [tier, count] of counts.entries()) {
             for (let i = 0; i < count; i++) {
                 s.orders.push({tier, needs: createNeeds(tier, limits, boxes, rng), done: false});
             }
@@ -112,7 +132,9 @@
                 E.place(s, E.item(pick(boxes, rng).main, level(R.bonus, cap, rng)));
                 result.bonus++;
             }
-            generate(s, rng);
+            // 額外餐點優先占格，領出庫存後再依最終盤面抽取清盤任務。
+            result.fromStorage = claim(s);
+            generate(s, rng, true);
         }
         return result;
     }

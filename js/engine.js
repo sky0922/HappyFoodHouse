@@ -57,13 +57,16 @@ function weighted(weights,rng){let x=rng()*weights.reduce((a,b)=>a+b,0);for(let 
 function mergeBonus(s, merged, rng) {
     const misses = s.coinMisses ?? 0;
     const guaranteed = misses >= C.coinMissLimit;
-    if (!guaranteed && rng() >= C.rewardChance) {
+    const series = C.series[merged.series];
+    const rareBonus = series.rare && merged.level >= C.rareMerge.minLevel;
+    if (!guaranteed && !rareBonus && rng() >= C.rewardChance) {
         s.coinMisses = misses + 1;
         return null;
     }
     const type = guaranteed ? 'coin' : C.rewardTypes[rng() < 0.5 ? 0 : 1];
     const tier = Math.min(C.rewardWeights.length - 1, Math.floor((merged.level - 2) / 2));
-    const level = C.series[merged.series].reward ? 1 : weighted(C.rewardWeights[tier], rng);
+    const weights = rareBonus ? C.rareMerge.weights : C.rewardWeights[tier];
+    const level = series.reward ? 1 : weighted(weights, rng);
     const bonus = item(type, level);
     // 呼叫前已騰出來源格，滿盤合成也一定能放入。
     s.board[empty(s)] = bonus;

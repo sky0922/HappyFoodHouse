@@ -20,12 +20,18 @@ function createAlbumUI({state, modal, show, node, art, save, fmt, setLabel}) {
         }
     }
 
-    // 只有捲動到可見範圍的待領物件才短暫晃動一次。
+    // 單件只提示一次，寶箱離開可視區即停，回來再提示。
     function reveal(entries) {
         for (const entry of entries) {
-            if (!entry.isIntersecting || !current || paused) continue;
-            entry.target.classList.add('shake');
-            observer.unobserve(entry.target);
+            const button = entry.target;
+            if (!current || button.disabled) continue;
+            const chest = button.classList.contains('album-chest');
+            const visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+            if (chest) button.classList.toggle('shake', visible);
+            else if (visible) {
+                button.classList.add('shake');
+                observer.unobserve(button);
+            }
         }
     }
 

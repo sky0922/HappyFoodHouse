@@ -57,7 +57,12 @@ for(let i=0;i<s.board.length;i++){const b=document.createElement('button');b.cla
 // 棋盤僅繪製圖像與滿級皇冠，讀屏仍提供等級。
 function drawCell(i){const o=s.board[i],sig=JSON.stringify(o);if(signatures[i]!==sig){const cell=cells[i];cell.replaceChildren();cell.className='cell';if(o){const d=meta(o);cell.classList.add(o.kind==='box'?'box':o.kind==='bag'?'bag':d.series.reward?'reward':d.series.rare?'rare':'food');cell.append(art(o));if(o.kind==='item'&&o.level===d.max)cell.append(crown());cell.setAttribute('aria-label',d.name+(o.kind==='item'?tr('level', o.level):''));}else cell.setAttribute('aria-label',tr('empty'));signatures[i]=sig}cells[i].classList.toggle('selected',selected===i);cells[i].setAttribute('aria-selected',String(selected===i))}
 function resources(){E.recover(s);$('energy').textContent=`${fmt(s.energy)}/${C.energyCap}`;if(s.energy>=C.energyCap)$('recovery').textContent=tr('fullEnergy');else $('recovery').textContent=tr('recover', Math.max(1,Math.ceil((s.recoverAt-Date.now())/60000)));$('gold').textContent=fmt(s.gold);$('stars').textContent=fmt(s.stars);$('candy').textContent=fmt(s.candy);const next=C.boxes.find(b=>!s.unlocked.includes(b.id));$('unlockText').textContent=s.pending.length?tr('waitingBox'):next?tr('lockedBox', next.name):tr('allBoxes');$('spentText').textContent=tr('spent', fmt(s.spent)) + `${next?` / ${next.unlock}`:''}`;$('progressBar').style.width=(next?Math.min(100,s.spent/next.unlock*100):100)+'%';scheduleEnergy()}
-function details(){const o=s.board[selected];$('detailArt').replaceChildren();$('info').hidden=true;$('sell').hidden=true;if(!o){$('detailArt').classList.add('empty-plate');$('detailTitle').textContent=tr('select');$('detailText').textContent=tr('intro');return}const d=meta(o);$('detailArt').classList.remove('empty-plate');$('detailArt').append(art(o));$('detailTitle').textContent=d.name+(o.kind==='item'?` · Lv.${o.level}`:'');if(o.kind==='bag'){
+// 只為有明確餐點箱來源的餐點與箱子標示國旗。
+function details(){
+    const o=s.board[selected];
+    const origin = o?.kind === 'box' ? o.id : C.series[o?.series]?.box;
+    $('detailTitle').dataset.origin = origin || '';
+    $('detailArt').replaceChildren();$('info').hidden=true;$('sell').hidden=true;if(!o){$('detailArt').classList.add('empty-plate');$('detailTitle').textContent=tr('select');$('detailText').textContent=tr('intro');return}const d=meta(o);$('detailArt').classList.remove('empty-plate');$('detailArt').append(art(o));$('detailTitle').textContent=d.name+(o.kind==='item'?` · Lv.${o.level}`:'');if(o.kind==='bag'){
     $('detailText').textContent = tr('left') + o.left + tr('useDivider') +
         (o.left > 1 && !E.hasSpace(s) ? tr('bothFull') : tr('bagHint'));
     return;

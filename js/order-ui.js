@@ -63,6 +63,9 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
         if (result.bonus < R.gifts) {
             panel.append(node('p', tr('missed') + (R.gifts - result.bonus) + tr('missedEnd')));
         }
+        if (result.fromStorage) {
+            panel.append(node('p', tr('autoClaim', result.fromStorage)));
+        }
         panel.append(action(tr('nextBatch'), close));
         body.append(panel);
     }

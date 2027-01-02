@@ -70,3 +70,31 @@ body { background: #fff5df url("../assets/ui/background.webp") center top / 510p
 @media (max-width: 380px) {
     .album-heading h3 { background: none; padding: 0; }
 }
+
+/* 餐點箱的金底與百寶袋分開，保留選取外框及耗能閃電。 */
+#board .cell.box { background-color: #ffd456; }
+
+/* 用樣式繪製小旗，避免 Windows 把國旗符號顯示成英文字母。 */
+#detailTitle[data-origin]:not([data-origin=""])::before {
+    content: "";
+    display: inline-block;
+    width: 1.35em;
+    height: .9em;
+    margin-right: .35em;
+    vertical-align: -.06em;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px #37473744;
+}
+#detailTitle[data-origin="jp"]::before {
+    background: radial-gradient(circle, #bc002d 32%, white 34%);
+}
+#detailTitle[data-origin="fr"]::before {
+    background: linear-gradient(90deg, #002395 33.33%, white 33.33% 66.67%, #ed2939 66.67%);
+}
+#detailTitle[data-origin="tw"]::before {
+    background:
+        radial-gradient(circle, white 19%, #000095 21% 23%, transparent 25%) 0 0 / 50% 50% no-repeat,
+        repeating-conic-gradient(white 0 12deg, #000095 12deg 30deg) 15.28% 12.12% / 28% 42% no-repeat,
+        linear-gradient(#000095 0 0) 0 0 / 50% 50% no-repeat,
+        #fe0000;
+}
