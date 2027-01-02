@@ -19,5 +19,26 @@ const FoodRewards = [
     ],
     "dot": false,
     "icon": "chest"
+  },
+  {
+    "id": "WELCOME001",
+    "token": null,
+    "start": null,
+    "end": null,
+    "values": {
+      "gold": 500,
+      "candy": 5,
+      "energy": 0
+    },
+    "title": [
+      "歡迎光臨",
+      "Welcome"
+    ],
+    "desc": [
+      "謝謝你來快樂餐點屋！這份小禮物送給你。",
+      "A treat for everyone."
+    ],
+    "dot": true,
+    "icon": "candy"
   }
 ];
