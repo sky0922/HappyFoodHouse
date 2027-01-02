@@ -235,3 +235,23 @@ body:has(#modal[open] .celebration) :is(#orders, #batch, #toast) { visibility: h
     color: var(--ink);
 }
 .shop-amount + .stock { margin-top: 0; padding-top: 0; }
+
+/* 右下角只表示任務需要；拖曳時不在原格留下勾號。 */
+.cell.order-needed:not(.dragging)::after {
+    content: "✓";
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 32%;
+    aspect-ratio: 1;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: #08763c;
+    color: white;
+    box-shadow: 0 1px 2px #11372380;
+    font: 900 clamp(10px, 2cqh, 22px)/1 system-ui;
+    pointer-events: none;
+}

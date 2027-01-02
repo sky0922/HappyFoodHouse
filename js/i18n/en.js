@@ -79,6 +79,7 @@ const FoodEN = {
     "delivered": "✓ Delivered!",
     "batchDone": "All Orders Complete!",
     "inspect": "Tap to see the box and evolution",
+    "neededForOrder": "Needed for an order",
     "deliver": "Deliver →",
     "preparing": "Preparing",
     "orders": "Orders ",

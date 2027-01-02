@@ -1,5 +1,5 @@
 // 共用一般版與測試版的任務、商店、倉庫介面。
-function createOrderUI({state, node, action, show, close, meta, art, setLabel, finish, toast, showEvolution}) {
+function createOrderUI({state, node, action, show, close, meta, art, setLabel, finish, toast, showEvolution, markNeeds}) {
     const E = FoodEngine, Q = FoodOrders, C = E.C, R = C.orders;
     const list = document.getElementById('orders');
     const storage = document.getElementById('storage');
@@ -175,6 +175,7 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
             cards = batch.map(card);
             list.replaceChildren(...cards.map(c => c.button));
         }
+        const needed = new Set();
         let done = 0, ready = 0;
         for (const c of cards) {
             // 保留存檔中的完成紀錄，只從列表移除卡片。
@@ -183,6 +184,8 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
                 if (!deliveries.has(c.button) && c.button.isConnected) c.button.remove();
                 continue;
             }
+            // 只要未交付就標示所有需求，與整張卡片能否交付分開判斷。
+            for (const food of c.order.needs) needed.add(food.series + '-' + food.level);
             const available = !!Q.match(s, c.order);
             if (available) ready++;
             const rank = available ? 0 : 1;
@@ -194,6 +197,7 @@ function createOrderUI({state, node, action, show, close, meta, art, setLabel, f
             c.status.textContent = available ? tr('deliver') : tr('preparing');
         }
         if (!deliveries.size && (fresh || ready > 0 && ready !== list.ready)) list.scrollTo(0, 0);
+        markNeeds(needed);
         list.ready = ready;
         document.getElementById('batch').textContent = tr('orders') + done + '/' + batch.length;
         const stored = s.warehouse.length;

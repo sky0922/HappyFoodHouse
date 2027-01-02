@@ -77,7 +77,25 @@ function finish(message) {
 }
 const albumUI = createAlbumUI({state: () => s, modal, show, node, art, save, fmt, setLabel});
 if (!active) albumUI.pause();
+// 同系列同等級全部打勾，不限制件數，也不改變物品操作或存檔。
+function markNeeds(needed) {
+    const description = tr('neededForOrder');
+    for (const [i, cell] of cells.entries()) {
+        const food = s.board[i];
+        const wanted = food?.kind === 'item' && needed.has(food.series + '-' + food.level);
+        cell.classList.toggle('order-needed', wanted);
+        if (wanted) {
+            if (cell.getAttribute('aria-description') !== description) {
+                cell.setAttribute('aria-description', description);
+            }
+        } else if (cell.hasAttribute('aria-description')) {
+            cell.removeAttribute('aria-description');
+        }
+    }
+}
+
 const updateOrders = createOrderUI({
+    markNeeds,
     state: () => s, node, action, show, close: () => modal.close(), meta, art, setLabel, finish, toast, showEvolution
 });
 

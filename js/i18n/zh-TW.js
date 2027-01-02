@@ -79,6 +79,7 @@ const FoodZH = {
     "delivered": "✓ 交付成功",
     "batchDone": "本批任務全數完成！",
     "inspect": "點擊查看餐點箱與進化圖",
+    "neededForOrder": "任務需要的物品",
     "deliver": "交付 →",
     "preparing": "準備中",
     "orders": "任務 ",
