@@ -1,0 +1,25 @@
+footer #gifts { position: relative; padding: 1px 6px; min-width: 36px; background: #fff0bf; border: 1px solid #deb468; }
+footer #gifts::before { display: none; }
+#gifts img { width: 30px; height: 30px; vertical-align: middle; }
+#gifts.unread::after { content: ""; position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #e04436; border: 2px solid white; }
+@media (orientation: landscape) {
+    .game[data-layout=B] footer #reset { grid-column: auto; }
+}
+@media (orientation: portrait) and (max-width: 410px) {
+    .game footer button:not(#reset)::before { display:none; }
+    .game footer button { padding-inline: 3px; font-size: 13px; }
+}
+.gift-tabs, .gift-form { display: flex; gap: 8px; margin: 10px 0; }
+.gift-tabs button { flex: 1; }
+.gift-tabs [aria-pressed=false] { background: #ede9de; color: #42513a; border-color: transparent; }
+.gift-content { text-align: center; padding: 12px 4px; }
+.gift-content img { width: 78px; height: 78px; }
+.gift-content h3, .gift-content p { margin: 6px auto; }
+.gift-content strong { color: #89551e; display: block; margin: 12px auto; }
+.gift-card { background: #fff5d9; border: 1px solid #e6c48b; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+.gift-form input { min-width: 0; flex: 1; padding: 10px; font: 600 16px system-ui; border: 1px solid #98ad87; border-radius: 12px; }
+.gift-message { text-align: center; font-weight: bold; color: #94511d; }
+@media (prefers-reduced-motion: no-preference) {
+    .gift-success img { animation: gift-open .38s ease-out; }
+    @keyframes gift-open { from { transform: scale(.6); } 65% { transform: scale(1.16); } }
+}

@@ -100,7 +100,17 @@ const updateOrders = createOrderUI({
 });
 
 // 更新棋盤與相依的任務可交付狀態。
-function render(){if(selected>=0&&!s.board[selected])selected=-1;for(let i=0;i<cells.length;i++)drawCell(i);$('capacity').textContent=tr('capacity', s.board.filter(Boolean).length, cells.length);resources();details();updateOrders();albumUI.update();save()}
+const gifts = setupGifts({show, node, fmt, modal, state: () => s, commit(next) {
+    if (protectedSave) return false;
+    try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+    } catch { return false; }
+    s = next;
+    storageOK = true;
+    resources();
+    return true;
+}});
+function render(){gifts.update();if(selected>=0&&!s.board[selected])selected=-1;for(let i=0;i<cells.length;i++)drawCell(i);$('capacity').textContent=tr('capacity', s.board.filter(Boolean).length, cells.length);resources();details();updateOrders();albumUI.update();save()}
 // 同一次操作的收件提示與交易結果合併顯示。
 let notice = '';
 function toast(message) {
