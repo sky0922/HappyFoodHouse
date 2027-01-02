@@ -61,5 +61,26 @@ const FoodRewards = [
     ],
     "dot": true,
     "icon": "candy"
+  },
+  {
+    "id": "WeekGift",
+    "token": null,
+    "start": 1798905600000,
+    "end": 1799510400000,
+    "values": {
+      "gold": 7777,
+      "candy": 7,
+      "energy": 0
+    },
+    "title": [
+      "店長送的每週小獎勵",
+      "Manager’s week gift"
+    ],
+    "desc": [
+      "歡迎光臨，每週記得來玩唷！",
+      "Thanks for playing!"
+    ],
+    "dot": true,
+    "icon": "coin"
   }
 ];
