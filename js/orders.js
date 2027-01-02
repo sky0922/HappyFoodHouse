@@ -71,11 +71,15 @@
         const [, min, max] = rule.steps.findLast(([start]) => held >= start);
         const target = min + Math.floor(rng() * (max - min + 1));
         const count = Math.min(held, target, R.counts[0] + R.counts[2]);
-        const orders = [];
+        const orders = Array.from({length: count}, () => ({tier: 2, needs: [], done: false}));
+        // 第一輪每張分到一件，第二輪只分剩餘的實物，兩輪共用同一批候選格。
+        const limit = held >= rule.doubleAt ? count * 2 : count;
+        let assigned = 0;
         for (const pool of pools) {
-            while (pool.length && orders.length < count) {
+            while (pool.length && assigned < limit) {
                 const [food] = pool.splice(Math.floor(rng() * pool.length), 1);
-                orders.push({tier: 2, needs: [E.item(food.series, food.level)], done: false});
+                orders[assigned % count].needs.push(E.item(food.series, food.level));
+                assigned++;
             }
         }
         return orders;

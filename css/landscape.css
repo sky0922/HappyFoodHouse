@@ -40,9 +40,9 @@
         scroll-snap-type: y proximity;
         touch-action: pan-y;
     }
-    [data-layout=B] #orders .order { padding-inline: 4px; }
+    [data-layout=B] #orders .order { padding-inline: 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     [data-layout=B] #orders .order-need { justify-content: center; }
-    [data-layout=B] .order > span:last-child { white-space: nowrap; }
+    [data-layout=B] .order > span:last-child { grid-column: 1 / -1; justify-self: start; white-space: nowrap; font-size: clamp(12px, 1.12vw, 14px); }
     .game[data-layout=B] footer { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; }
     [data-layout=B] footer button { padding: 5px 2px; font-size: 14px; }
     [data-layout=B] #storage { grid-column: span 2; grid-row: 2; }
@@ -73,4 +73,9 @@
     .game[data-layout=B] .brand { gap: 2px; }
     .game[data-layout=B] .brand .icon-button { width: 30px; }
     .game[data-layout=B] .brand #language { padding-inline: 2px; font-size: 12px; }
+}
+@media (orientation: landscape) and (max-width: 1250px) {
+    [data-layout=B] #orders .ready .submit-order::before { width: 17px; height: 17px; }
+    [data-layout=B] #orders .submit-order { font-size: 12px; }
+    html[lang=en] [data-layout=B] #orders .ready .submit-order::before { display: none; }
 }
