@@ -1,7 +1,25 @@
-footer #gifts { position: relative; padding: 1px 6px; min-width: 36px; background: #fff0bf; border: 1px solid #deb468; }
-footer #gifts::before { display: none; }
-#gifts img { width: 30px; height: 30px; vertical-align: middle; }
-#gifts.unread::after { content: ""; position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #e04436; border: 2px solid white; }
+footer #gifts { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 2px; overflow: visible; position: relative; padding: 1px 6px; min-width: 36px; background: #fff0bf; border: 1px solid #deb468; }
+.game footer #gifts::before { content: none; display: none; }
+#gifts img { width: 30px; height: 30px; vertical-align: middle; margin: 0; }
+#gifts.unread::after {
+    content: "New!";
+    position: absolute;
+    top: -10px;
+    left: calc(50% + 14px);
+    transform: translateX(-50%);
+    padding: 1px 5px;
+    border: 1px solid white;
+    border-radius: 10px;
+    background: #c82235;
+    color: white;
+    font: 800 12px/15px system-ui, sans-serif;
+    box-shadow: 0 1px 3px #5c180c50;
+    pointer-events: none;
+}
+@media (orientation: landscape) {
+    .game footer #gifts { padding-inline: 1px; }
+    #gifts.unread::after { top: -5px; left: calc(50% + 17px); padding-inline: 4px; }
+}
 @media (orientation: landscape) {
     .game[data-layout=B] footer #reset { grid-column: auto; }
 }
