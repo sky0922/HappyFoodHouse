@@ -5,6 +5,8 @@ const FoodEN = {
     "refresh": "Refresh game",
     "viewLock": "Lock page zoom and scrolling",
     "lockError": "Could not save view lock preference.",
+    "musicOn": "Play background music",
+    "musicOff": "Pause background music",
     "mute": "Mute sound effects",
     "unmute": "Enable sound effects",
     "testSuffix": " · Test",

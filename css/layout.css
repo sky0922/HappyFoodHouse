@@ -141,3 +141,31 @@ html.view-locked, .view-locked body {
 @media (max-width: 380px) {
     .other-game { font-size: 12px; padding-inline: 3px; }
 }
+
+.brand #music {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    font: bold 21px/1 system-ui;
+    color: #226847;
+}
+.brand #music[aria-pressed="true"] { background: #d9f2df; }
+.brand #music[aria-pressed="false"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    transform: rotate(-48deg);
+    background: #a53f2e;
+    box-shadow: 0 1px white;
+}
+@media (orientation: landscape) and (max-width: 1250px) {
+    .game[data-layout=B] .brand #music { order: -1; }
+    .game[data-layout=B] .brand .brand-icon { display: none; }
+}
+@media (orientation: portrait) and (max-width: 410px) {
+    .game .brand .brand-icon { display: none; }
+    .game .brand #language::before { display: none; }
+}

@@ -21,6 +21,7 @@ config.coinMissLimit = 30;
 // 特殊餐點依合成後等級判斷，獎勵等級從 1 起算。
 config.rareMerge = {minLevel: 3, weights: [60, 30, 10]};
 // 短音效相對音量，頻繁出現的生成聲較輕。
+config.music = {src: 'assets/audio/bakery.mp3', enabled: true};
 config.soundVolume = {spawn: 0.55, merge: 0.68, deliver: 0.78, batch: 0.8, coin: 0.7, energy: 0.62};
 config.pickup = {durationMs: 750, limit: 5};
 config.album = {gold: 100, offsetHours: 8};

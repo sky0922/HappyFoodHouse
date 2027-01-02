@@ -5,6 +5,8 @@ const FoodZH = {
     "refresh": "重新整理遊戲",
     "viewLock": "鎖定頁面縮放與移動",
     "lockError": "無法記住畫面鎖定設定。",
+    "musicOn": "開啟背景音樂",
+    "musicOff": "暫停背景音樂",
     "mute": "關閉音效",
     "unmute": "開啟音效",
     "testSuffix": " · 測試版",
