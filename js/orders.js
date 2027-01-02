@@ -58,15 +58,25 @@
     // 只從交付後仍留在棋盤的高階特殊餐點抽樣，每個格子至多對應一張任務。
     function priorityOrders(s, rng) {
         const rule = R.priorityRare;
-        const pool = s.board.filter(o => o?.kind === 'item' &&
-            C.series[o.series].rare && rule.levels.includes(o.level));
-        if (!pool.length) return [];
-        const limit = Math.min(pool.length, rule.maxOrders, R.counts[0] + R.counts[2]);
-        const count = 1 + Math.floor(rng() * limit);
+        const pools = rule.levels.map(() => []);
+        let held = 0;
+        for (const food of s.board) {
+            if (food?.kind !== 'item' || !C.series[food.series].rare) continue;
+            const index = rule.levels.indexOf(food.level);
+            if (index < 0) continue;
+            pools[index].push(food);
+            held++;
+        }
+        if (!held) return [];
+        const [, min, max] = rule.steps.findLast(([start]) => held >= start);
+        const target = min + Math.floor(rng() * (max - min + 1));
+        const count = Math.min(held, target, R.counts[0] + R.counts[2]);
         const orders = [];
-        while (orders.length < count) {
-            const [food] = pool.splice(Math.floor(rng() * pool.length), 1);
-            orders.push({tier: 2, needs: [E.item(food.series, food.level)], done: false});
+        for (const pool of pools) {
+            while (pool.length && orders.length < count) {
+                const [food] = pool.splice(Math.floor(rng() * pool.length), 1);
+                orders.push({tier: 2, needs: [E.item(food.series, food.level)], done: false});
+            }
         }
         return orders;
     }
